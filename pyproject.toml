@@ -117,6 +117,12 @@ dev = [
   "termynal>=0.13.1,<0.15",
 ]
 
+[tool.uv]
+# The package still supports Python 3.10, but the development lock only targets
+# 3.11+: the security fixes in Pillow 13 and filelock 4.2 are not available for
+# 3.10. The 3.10 test job runs through nox and does not use uv.lock.
+environments = ["python_full_version >= '3.11'"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["baygon"]
 
